@@ -1,0 +1,33 @@
+# Virtual environment
+.venv/
+
+# Environment variables
+.env
+.env.*
+!.env.example
+
+# Python cache
+__pycache__/
+*.py[cod]
+
+# Testing and coverage
+.pytest_cache/
+.coverage
+htmlcov/
+
+# Notebook checkpoints
+.ipynb_checkpoints/
+
+# Application data
+data/
+storage/
+logs/
+
+# Build files
+build/
+dist/
+*.egg-info/
+
+# IDE configuration
+.vscode/
+.idea/
