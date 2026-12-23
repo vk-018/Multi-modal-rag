@@ -29,6 +29,16 @@ class Config:
         "sentence-transformers/all-MiniLM-L6-v2"
     )
 
+    IMAGE_EMBEDDING_MODEL: str = (
+    "openai/clip-vit-base-patch32"
+    )
+
+    EMBEDDING_DEVICE: str = "auto"
+
+    EMBEDDING_BATCH_SIZE: int = 32
+
+    NORMALIZE_EMBEDDINGS: bool = True
+
     # Vector database
     QDRANT_URL = os.getenv(
         "QDRANT_URL",
@@ -112,6 +122,25 @@ class Config:
     HEADER_FOOTER_MARGIN_RATIO = float(
         os.getenv("HEADER_FOOTER_MARGIN_RATIO", "0.08")
     )
+
+     #for token based chunking 
+    EMBEDDING_MODEL: str = (
+    "sentence-transformers/all-MiniLM-L6-v2"
+    )
+
+
+    CHUNK_SIZE: int = 200
+    CHUNK_OVERLAP: int = 30
+
+    CHUNKING_STRATEGY: str = "token_recursive"
+
+    CHAR_CHUNK_SIZE: int = 1000
+    CHAR_CHUNK_OVERLAP: int = 150
+
+
+   
+
+
 
 
 config = Config()   #Creates a reusable configuration instance
