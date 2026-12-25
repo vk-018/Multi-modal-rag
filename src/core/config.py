@@ -33,6 +33,8 @@ class Config:
     "openai/clip-vit-base-patch32"
     )
 
+    IMAGE_EMBEDDING_BATCH_SIZE: int = 8
+
     EMBEDDING_DEVICE: str = "auto"
 
     EMBEDDING_BATCH_SIZE: int = 32
