@@ -41,16 +41,43 @@ class Config:
 
     NORMALIZE_EMBEDDINGS: bool = True
 
-    # Vector database
-    QDRANT_URL = os.getenv(
-        "QDRANT_URL",
-        "http://localhost:6333"
-    )
+    # # Vector database
+    # QDRANT_URL = os.getenv(
+    #     "QDRANT_URL",
+    #     "http://localhost:6333"
+    # )
 
-    QDRANT_COLLECTION = os.getenv(
-        "QDRANT_COLLECTION",
-        "documents"
-    )
+    # QDRANT_COLLECTION = os.getenv(
+    #     "QDRANT_COLLECTION",
+    #     "documents"
+    # )
+
+    # Qdrant connection configuration.
+    QDRANT_MODE: str = "local"
+
+    QDRANT_PATH: str = "storage/qdrant"
+
+    QDRANT_URL: str = "http://localhost:6333"
+
+    QDRANT_API_KEY: str | None = None
+
+    QDRANT_TIMEOUT: int = 30
+
+
+    # Collection configuration.
+    TEXT_COLLECTION_NAME: str = "text_embeddings"
+
+    IMAGE_COLLECTION_NAME: str = "image_embeddings"
+
+
+    # Embedding dimensions.
+    TEXT_EMBEDDING_DIMENSION: int = 384
+
+    IMAGE_EMBEDDING_DIMENSION: int = 512
+
+
+    # Vector indexing configuration.
+    VECTOR_BATCH_SIZE: int = 100
 
     # LLM
     OLLAMA_BASE_URL = os.getenv(
@@ -139,10 +166,23 @@ class Config:
     CHAR_CHUNK_SIZE: int = 1000
     CHAR_CHUNK_OVERLAP: int = 150
 
+    # HNSW index configuration.
+    HNSW_M: int = 16
+
+    HNSW_EF_CONSTRUCT: int = 100
+
+    HNSW_EF_SEARCH: int = 64
+
+    HNSW_FULL_SCAN_THRESHOLD: int = 10000
+
+
+    # Vector indexing threshold in KB.
+    QDRANT_INDEXING_THRESHOLD: int = 20000
+
+
+    # Enable payload indexes in server mode.
+    QDRANT_ENABLE_PAYLOAD_INDEXES: bool = True
+
 
    
-
-
-
-
 config = Config()   #Creates a reusable configuration instance

@@ -31,3 +31,17 @@ dist/
 # IDE configuration
 .vscode/
 .idea/
+
+
+# Persistent vector databases
+storage/qdrant/
+storage/qdrant_demo/
+
+# Extracted images
+storage/images/
+
+
+
+# Python caches
+__pycache__/
+.pytest_cache/
