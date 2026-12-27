@@ -19,6 +19,12 @@ from src.pipeline.retrieval_pipeline import (
     RetrievalResult
 )
 
+from src.pipeline.rag_pipeline import (
+    RAGPipeline,
+    RAGResult
+)
+
+
 
 __all__ = [
     "run_ingestion_pipeline",
@@ -26,5 +32,7 @@ __all__ = [
     "run_indexing_pipeline",
     "IndexingResult",
     "RetrievalPipeline",
-    "RetrievalResult"
+    "RetrievalResult",
+    "RAGPipeline",
+    "RAGResult"
 ]
