@@ -906,3 +906,59 @@ class QdrantStore(BaseVectorStore):
             )
 
         return stats
+    def get_documents(
+        self,
+        modality: Modality = "text",
+        filters: dict[str, Any] | None = None
+    ) -> list[SearchResult]:
+        """
+        Retrieve stored document chunks without
+        performing vector similarity search.
+        """
+
+        spec = self.collection_manager.get_spec(modality)
+
+        query_filter = build_metadata_filter(
+            filters=filters,
+            model_name=spec.model_name
+        )
+
+        documents = []
+
+        offset = None
+
+        if not self.client.collection_exists(spec.name):
+            return documents
+
+        while True:
+
+            # Retrieve points in batches.
+            points, offset = self.client.scroll(
+                collection_name=spec.name,
+                scroll_filter=query_filter,
+                limit=100,
+                offset=offset,
+                with_payload=True,
+                with_vectors=False
+            )
+
+            for point in points:
+
+                payload = point.payload or {}
+
+                documents.append(
+                    SearchResult(
+                        chunk_id=payload["chunk_id"],
+                        score=0.0,
+                        content=payload["content"],
+                        metadata=payload["metadata"],
+                        modality=payload["modality"],
+                        model_name=payload["model_name"]
+                    )
+                )
+
+            # No more points remain.
+            if offset is None:
+                break
+
+        return documents

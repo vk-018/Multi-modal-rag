@@ -183,6 +183,14 @@ class Config:
     # Enable payload indexes in server mode.
     QDRANT_ENABLE_PAYLOAD_INDEXES: bool = True
 
+    # LLM configuration
+    GEMINI_API_KEY = os.getenv("GEMINI_API_KEY")
+
+    GEMINI_MODEL = os.getenv(
+        "GEMINI_MODEL",
+        "gemini-2.5-flash"
+    )
+
 
    
 config = Config()   #Creates a reusable configuration instance

@@ -14,10 +14,17 @@ from src.pipeline.indexing_result import (
     IndexingResult
 )
 
+from src.pipeline.retrieval_pipeline import (
+    RetrievalPipeline,
+    RetrievalResult
+)
+
 
 __all__ = [
     "run_ingestion_pipeline",
     "run_embedding_pipeline",
     "run_indexing_pipeline",
-    "IndexingResult"
+    "IndexingResult",
+    "RetrievalPipeline",
+    "RetrievalResult"
 ]
