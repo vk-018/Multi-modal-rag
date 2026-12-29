@@ -23,6 +23,9 @@ from src.pipeline.rag_pipeline import (
     RAGPipeline,
     RAGResult
 )
+from src.pipeline.conversational_pipeline import (
+    ConversationalPipeline
+)
 
 
 
@@ -34,5 +37,6 @@ __all__ = [
     "RetrievalPipeline",
     "RetrievalResult",
     "RAGPipeline",
-    "RAGResult"
+    "RAGResult",
+    "ConversationalPipeline"
 ]

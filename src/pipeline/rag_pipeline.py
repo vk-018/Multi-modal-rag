@@ -62,12 +62,12 @@ class RAGPipeline:
             llm if llm is not None
             else LLMClient()
         )
-
     def query(
         self,
         query: str,
         top_k: int = 5,
-        filters: dict[str, Any] | None = None
+        filters: dict[str, Any] | None = None,
+        image_top_k: int = 3
     ) -> RAGResult:
 
         if not isinstance(query, str) or not query.strip():
@@ -76,16 +76,27 @@ class RAGPipeline:
         if top_k <= 0:
             raise ValueError("Top K must be positive")
 
+        if image_top_k < 0:
+            raise ValueError(
+                "Image Top K cannot be negative"
+            )
+
         query = query.strip()
 
         start_time = perf_counter()
 
-        # Step 1: Retrieve relevant text chunks.
+        # Step 1: Retrieve text and image evidence.
         retrieval_result = self.retrieval_pipeline.retrieve(
             query=query,
             text_top_k=top_k,
-            image_top_k=0,
+            image_top_k=image_top_k,
             filters=filters
+        )
+
+        # Step 2: Construct multimodal context.
+        context, sources, image_paths = build_context(
+            results=retrieval_result.text_results,
+            image_results=retrieval_result.image_results
         )
 
         answer = INSUFFICIENT_CONTEXT
@@ -94,13 +105,8 @@ class RAGPipeline:
 
         invalid_citations = []
 
-        # Skip the LLM call if no evidence was retrieved.
-        if retrieval_result.text_results:
-
-            # Step 2: Construct the context.
-            context, sources = build_context(
-                retrieval_result.text_results
-            )
+        # Generate only if usable evidence exists.
+        if sources:
 
             # Step 3: Construct the prompt.
             prompt = build_prompt(
@@ -108,24 +114,23 @@ class RAGPipeline:
                 context=context
             )
 
-            # Step 4: Generate the answer.
+            # Step 4: Generate using text and images.
             generated_answer = self.llm.generate(
                 prompt=prompt,
-                system_instruction=RAG_SYSTEM_PROMPT
+                system_instruction=RAG_SYSTEM_PROMPT,
+                image_paths=image_paths
             )
 
-            # Step 5: Resolve citations.
+            # Step 5: Resolve text and image citations.
             citations, invalid_citations = resolve_citations(
                 answer=generated_answer,
                 sources=sources
             )
 
-            # Accept an explicit abstention.
             if generated_answer == INSUFFICIENT_CONTEXT:
 
                 answer = generated_answer
 
-            # Reject answers with invalid or missing citations.
             elif invalid_citations or not citations:
 
                 logger.warning(
@@ -153,6 +158,7 @@ class RAGPipeline:
         logger.info(
             "rag_pipeline_completed",
             citation_count=len(citations),
+            image_count=len(image_paths),
             duration_seconds=duration
         )
 
@@ -163,3 +169,4 @@ class RAGPipeline:
             invalid_citations=invalid_citations,
             duration_seconds=duration
         )
+   

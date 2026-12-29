@@ -48,8 +48,12 @@ class LLMClient:
         }
 
         # Add optional images to the request.
-        for image_path in image_paths or []:
-
+        #
+        # for image_path in image_paths or []:
+        for index, image_path in enumerate(
+            image_paths or [],
+            start=1
+        ):
             path = Path(image_path)
 
             mime_type = mime_types.get(
@@ -61,6 +65,11 @@ class LLMClient:
                     f"Unsupported image format: {path.suffix}"
                 )
 
+            contents.append(
+                types.Part.from_text(
+                    text=f"Attached image number: {index}"
+                )
+            )
             contents.append(
                 types.Part.from_bytes(
                     data=path.read_bytes(),

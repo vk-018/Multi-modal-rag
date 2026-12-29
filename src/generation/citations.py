@@ -45,13 +45,25 @@ def resolve_citations(
 
             continue
 
-        citations.append({
+
+        citation = {
             "id": source_id,
             "chunk_id": result.chunk_id,
             "source": result.source,
             "page": result.page,
+            "modality": result.modality,
             "content_type": result.content_type,
             "content": result.content
-        })
+        }
+
+        # Include image information for visual citations.
+        if result.modality == "image":
+
+            citation["image_path"] = result.metadata.get(
+                "image_path"
+            )
+
+        citations.append(citation)
+       
 
     return citations, invalid_ids
