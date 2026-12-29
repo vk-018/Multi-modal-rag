@@ -16,7 +16,7 @@ from src.generation.prompts import (
 )
 
 from src.generation.citations import resolve_citations
-
+from dataclasses import dataclass, asdict, field
 
 INSUFFICIENT_CONTEXT = (
     "Insufficient information in the provided documents."
@@ -42,6 +42,12 @@ class RAGResult:
     def to_dict(self) -> dict:
 
         return asdict(self)
+
+    retrieved_context: str = ""
+
+    retrieved_image_paths: list[str] = field(
+        default_factory=list
+    )
 
 
 class RAGPipeline:
@@ -167,6 +173,8 @@ class RAGPipeline:
             answer=answer,
             citations=citations,
             invalid_citations=invalid_citations,
-            duration_seconds=duration
+            duration_seconds=duration,
+            retrieved_context=context,
+            retrieved_image_paths=image_paths
         )
    
