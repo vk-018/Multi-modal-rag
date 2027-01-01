@@ -380,6 +380,26 @@ def test_small_table_chunking():
     assert chunks[0].page_content == text
 
 
+def test_table_token_fallback():
+    from src.chunking.document_chunker import chunk_documents
+    from src.core.config import config
+
+    long_cell = "word " * (config.CHUNK_SIZE + 10)
+    for header, row in [(long_cell, "end"), ("title", long_cell)]:
+        doc = Document(
+            page_content=f"| {header} |\n|---|\n| {row} |",
+            metadata={"content_type": "table", "page": 3},
+        )
+        chunks = chunk_documents([doc])
+        assert len(chunks) > 1
+        assert chunks[-1].page_content.endswith("|")
+        for chunk in chunks:
+            assert chunk.metadata["content_type"] == "table"
+            assert chunk.metadata["page"] == 3
+            assert chunk.metadata["chunking_strategy"] == "token"
+            assert chunk.metadata["token_count"] <= config.CHUNK_SIZE
+
+
 def test_oversized_table_row():
 
     import pytest

@@ -22,7 +22,7 @@ from src.chunking.token_recursive_chunker import (
     token_recursive_chunking
 )
 from src.chunking.table_chunker import (
-    table_chunking
+    TableSizeError, table_chunking
 )
 from src.chunking.image_chunker import (
     image_chunking
@@ -147,10 +147,23 @@ def chunk_documents(
         # Route tables to the table chunker.
         if content_type == "table":
 
-            document_chunks = table_chunking(
-                [parent_document],
-                chunk_size=config.CHUNK_SIZE
-            )
+            try:
+                document_chunks = table_chunking(
+                    [parent_document],
+                    chunk_size=config.CHUNK_SIZE
+                )
+            except TableSizeError as exc:
+                logger.warning(
+                    "table_token_fallback",
+                    reason=str(exc),
+                    page=metadata.get("page"),
+                    table_number=metadata.get("table_number"),
+                )
+                document_chunks = token_chunking(
+                    [parent_document],
+                    chunk_size=config.CHUNK_SIZE,
+                    chunk_overlap=config.CHUNK_OVERLAP,
+                )
 
         # Preserve images as independent documents.
         elif content_type == "image":

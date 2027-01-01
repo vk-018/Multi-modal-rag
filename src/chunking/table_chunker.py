@@ -6,6 +6,10 @@ from src.core.logger import logger
 from src.chunking.token_chunker import get_tokenizer
 
 
+class TableSizeError(ValueError):
+    """A header or an individual row cannot fit in a table chunk."""
+
+
 def table_chunking(
     documents: list[Document],
     chunk_size: int = config.CHUNK_SIZE
@@ -63,7 +67,7 @@ def table_chunking(
 
         # Ensure the header fits within the budget.
         if count_tokens(header) > chunk_size:
-            raise ValueError(
+            raise TableSizeError(
                 "Table header exceeds chunk size"
             )
 
@@ -108,13 +112,13 @@ def table_chunking(
 
             if count_tokens(single_row_table) > chunk_size:
 
-                logger.error(
+                logger.warning(
                     "table_row_limit_exceeded",
                     row_index=row_index,
                     source=document.metadata.get("source")
                 )
 
-                raise ValueError(
+                raise TableSizeError(
                     "Table row exceeds chunk size"
                 )
 

@@ -45,3 +45,18 @@ storage/images/
 # Python caches
 __pycache__/
 .pytest_cache/
+
+
+
+# Frontend dependencies
+frontend/node_modules/
+
+# Frontend build output
+frontend/dist/
+
+# Frontend environment
+frontend/.env
+frontend/.env.local
+
+# Vite cache
+frontend/.vite/

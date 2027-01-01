@@ -106,6 +106,12 @@ def load_pdf_tables(file_path: str | Path) -> list[Document]:
                         disable_numparse=True
                     )
 
+                    # GitHub-style separators are padded to the widest cell.
+                    # Keep the Markdown structure without wasting embedding tokens.
+                    lines = markdown_table.splitlines()
+                    lines[1] = "|" + "---|" * column_count
+                    markdown_table = "\n".join(lines)
+
                     # Create one Document per table.
                     document = Document(
                         page_content=markdown_table,
