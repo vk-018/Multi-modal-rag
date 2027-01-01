@@ -33,6 +33,8 @@ dataset = json.loads(
     dataset_path.read_text(encoding="utf-8")
 )
 
+dataset = dataset["retrieval_results"]
+
 dataset = [
     item
     for item in dataset
